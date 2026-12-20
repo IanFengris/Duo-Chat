@@ -1,8 +1,15 @@
 import type { AuthStatus, Mode, ModelInfo, PlanLimits, ProviderId } from "../../core/types";
 import type { ContextState, WebviewToExt } from "../protocol";
 
-declare function acquireVsCodeApi(): { postMessage(msg: WebviewToExt): void };
+declare function acquireVsCodeApi(): { postMessage(msg: WebviewToExt): void; getState(): unknown; setState(state: unknown): void };
 const api = acquireVsCodeApi();
+const saved = api.getState() as { latestModels?: unknown } | undefined;
+export let latestModels: string[] = Array.isArray(saved?.latestModels)
+  ? saved.latestModels.filter((key): key is string => typeof key === "string").slice(0, 3) : [];
+export function rememberModel(key: string): void {
+  latestModels = [key, ...latestModels.filter((item) => item !== key)].slice(0, 3);
+  api.setState({ ...saved, latestModels });
+}
 export const send = (msg: WebviewToExt): void => api.postMessage(msg);
 
 /** Only data that several modules need. DOM references live in render.ts / main.ts. */

@@ -5,7 +5,7 @@ import {
   markIncomplete, MessageNode, renderAccount, renderBody, renderContextRings, renderHandoff, renderThinking, setStatus, updateJob,
 } from "./render";
 import { setFileLinker } from "./markdown";
-import { effortLabel, MODES, PROVIDER_NAMES, send, state } from "./state";
+import { effortLabel, latestModels, MODES, PROVIDER_NAMES, rememberModel, send, state } from "./state";
 
 const CHUNK = 50;
 /** "/compact" with optional focus instructions for the summary */
@@ -164,7 +164,15 @@ function savePrefs(prefs: ChatPrefs): void {
 function renderModels(models: ModelInfo[], keep: string): void {
   const groups = new Map<ProviderId, ModelInfo[]>();
   for (const m of models) groups.set(m.provider, [...(groups.get(m.provider) ?? []), m]);
+  const latest = latestModels.flatMap((key) => {
+    const model = models.find((m) => modelKey(m) === key);
+    return model ? [model] : [];
+  });
+  const latestGroup = document.createElement("optgroup");
+  latestGroup.label = "Latest";
+  latestGroup.append(...latest.map((m) => new Option(m.label, modelKey(m))));
   modelSelect.replaceChildren(
+    ...(latest.length ? [latestGroup] : []),
     ...[...groups].map(([provider, list]) => {
       const g = document.createElement("optgroup");
       g.label = PROVIDER_NAMES[provider];
@@ -439,6 +447,8 @@ function submit(): void {
   const ref = { provider: model.provider, id: model.id };
   const effort = effortSelect.value || undefined;
   savePrefs({ model: ref, mode: state.mode, ...(effort && { efforts: { [modelKey(ref)]: effort } }) });
+  rememberModel(modelKey(ref));
+  renderModels(state.models, modelKey(ref));
   setBusy(true);
   sendChat({ type: "send", text, model: ref, effort, mode: state.mode });
   input.value = "";

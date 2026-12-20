@@ -2,6 +2,10 @@
   "name": "duo-chat",
   "version": "0.2.0",
   "description": "One chat for Claude and GPT models, using your subscriptions",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IanFengris/Duo-Chat.git"
+  },
   "main": "./dist/extension.js",
   "scripts": {
     "build": "node esbuild.mjs",
