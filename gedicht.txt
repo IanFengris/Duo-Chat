@@ -1,0 +1,19 @@
+fn main() {
+    let gedicht = [
+        "Ode an Rust",
+        "",
+        "Im Speicher wacht der Borrow-Checker still,",
+        "er lässt nur zu, was sicher werden will.",
+        "Kein Zeiger irrt, kein Datenrennen droht,",
+        "so schmiedet Rust das Programm aus festem Lot.",
+        "",
+        "Mit Cargo baust du Brücken, Stein für Stein,",
+        "und jeder Fehler hilft dir, klug zu sein.",
+        "Schnell wie der Wind und sicher wie ein Schwur:",
+        "Das ist die Kunst der rostigen Natur.",
+    ];
+
+    for zeile in gedicht.iter() {
+        println!("{}", zeile);
+    }
+}

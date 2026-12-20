@@ -1,0 +1,7 @@
+.scratch/**
+src/**
+test/**
+scripts/**
+node_modules/**
+**/*.map
+*.vsix

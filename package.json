@@ -1,0 +1,73 @@
+{
+  "name": "duo-chat",
+  "version": "0.2.0",
+  "description": "One chat for Claude and GPT models, using your subscriptions",
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.353",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@openai/codex": "^0.179.0",
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.150.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "displayName": "Duo Chat (Claude + GPT)",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "duo",
+          "title": "Duo Chat",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "duo": [
+        {
+          "type": "webview",
+          "id": "multiModelChat.chat",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "duo.stop",
+        "title": "Duo Chat: Stop"
+      },
+      {
+        "command": "duo.clear",
+        "title": "Duo Chat: New Chat"
+      },
+      {
+        "command": "duo.refreshLimits",
+        "title": "Duo Chat: Refresh Plan Limits"
+      }
+    ]
+  }
+}

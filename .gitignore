@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+*.tsbuildinfo
+*.map
+
+# Packaged extensions
+*.vsix
+
+# Bundled binaries
+bin/
+
+# Scratch / local experiments
+.scratch/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+
+# Test / coverage
+coverage/
+.vscode-test/
+
+# Editor / OS
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
