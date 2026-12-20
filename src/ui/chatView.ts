@@ -3,11 +3,11 @@ import { randomBytes } from "node:crypto";
 import { CSS } from "./styles";
 import type { ExtToWebview, WebviewToExt } from "./protocol";
 
-/** Hosts the webview. After "ready", ProjectChats sends a fresh state. */
-export class ChatViewProvider implements vscode.WebviewViewProvider {
+/** Hosts the chat editor tab. After "ready", ProjectChats sends a fresh state. */
+export class ChatViewProvider {
   static readonly viewType = "multiModelChat.chat";
 
-  private view?: vscode.WebviewView;
+  private view?: vscode.WebviewPanel;
   private ready = false;
   private handler: (msg: WebviewToExt) => void = () => {};
   private visibilityHandler: (visible: boolean) => void = () => {};
@@ -27,9 +27,21 @@ export class ChatViewProvider implements vscode.WebviewViewProvider {
     if (this.view && this.ready) void this.view.webview.postMessage(msg);
   }
 
-  resolveWebviewView(view: vscode.WebviewView): void {
+  dispose(): void {
+    this.view?.dispose();
+  }
+
+  open(): void {
+    if (this.view) {
+      this.view.reveal(this.view.viewColumn);
+      return;
+    }
+    const view = vscode.window.createWebviewPanel(
+      "duo.chats", "Duo Chat", vscode.ViewColumn.Active,
+      { retainContextWhenHidden: true },
+    );
     this.view = view;
-    this.ready = false; // a new webview (also after hiding/reloading) reports "ready" again
+    this.ready = false;
     const distUri = vscode.Uri.joinPath(this.extensionUri, "dist");
     view.webview.options = { enableScripts: true, localResourceRoots: [distUri] };
     view.webview.html = this.html(view.webview, vscode.Uri.joinPath(distUri, "webview.js"));
@@ -37,7 +49,7 @@ export class ChatViewProvider implements vscode.WebviewViewProvider {
       if (msg.type === "ready") this.ready = true;
       this.handler(msg);
     });
-    view.onDidChangeVisibility(() => this.visibilityHandler(view.visible));
+    view.onDidChangeViewState(() => this.visibilityHandler(view.visible));
     view.onDidDispose(() => {
       this.view = undefined;
       this.ready = false;

@@ -46,7 +46,12 @@ export function activate(ctx: vscode.ExtensionContext): void {
   view.onVisibility((visible) => chats.setVisible(visible));
 
   ctx.subscriptions.push(
-    vscode.window.registerWebviewViewProvider(ChatViewProvider.viewType, view, { webviewOptions: { retainContextWhenHidden: true } }),
+    view,
+    vscode.window.registerTreeDataProvider<never>(ChatViewProvider.viewType, {
+      getChildren: () => [],
+      getTreeItem: item => item,
+    }),
+    vscode.commands.registerCommand("duo.openChats", () => view.open()),
     vscode.commands.registerCommand("duo.stop", () => chats.stopActive()),
     vscode.commands.registerCommand("duo.clear", () => handle({ type: "newChat" })),
     vscode.commands.registerCommand("duo.refreshLimits", () => handle({ type: "refreshLimits" })),

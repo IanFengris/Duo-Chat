@@ -53,13 +53,22 @@
     "views": {
       "duo": [
         {
-          "type": "webview",
           "id": "multiModelChat.chat",
           "name": "Chat"
         }
       ]
     },
+    "viewsWelcome": [
+      {
+        "view": "multiModelChat.chat",
+        "contents": "[Open Chats](command:duo.openChats)"
+      }
+    ],
     "commands": [
+      {
+        "command": "duo.openChats",
+        "title": "Duo Chat: Open Chats"
+      },
       {
         "command": "duo.stop",
         "title": "Duo Chat: Stop"
